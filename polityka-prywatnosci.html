@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności | Hive Marketing</title>
+<meta name="description" content="Polityka prywatności strony Hive Marketing: kto przetwarza dane z formularza kontaktowego, w jakim celu, jak długo i jakie masz prawa.">
+<link rel="canonical" href="https://hivemarketing.pl/polityka-prywatnosci.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15120c);--ink:light-dark(#16130e,#f6efdf);--soft:light-dark(#57503f,#bdb39b);
+--honey:#ffc629;--honeyd:#e0a100;--hink:#16130e;--hot:#f2541b;
+--line:light-dark(#ece3cf,#2d271b);--card:light-dark(#ffffff,#1d1910);--tint:light-dark(#fff6dc,#1f1a0f);--night:#16130e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:800;font-stretch:88%;line-height:1.02;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6vw,74px);font-weight:900;font-stretch:80%}
+h2{font-size:clamp(32px,4.2vw,52px);font-stretch:82%}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 17px Inter,sans-serif;text-decoration:none;border:2px solid var(--hink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn.pri{background:var(--hink);color:#fff;box-shadow:4px 4px 0 var(--hot)}
+.btn.pri:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hot)}
+.btn.sec{background:transparent;color:var(--hink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.tbc{}
+.draft{background:var(--hink);color:#f6efdf;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.draft .tbc{}
+
+header{position:sticky;top:0;z-index:5;background:var(--honey);color:var(--hink);border-bottom:2px solid var(--hink)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:66px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font:900 23px Archivo,sans-serif;font-stretch:82%;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline 2px;text-underline-offset:5px}
+@media(max-width:900px){nav{display:none}}
+header .btn{min-height:44px;padding:0 16px;font-size:15px;box-shadow:3px 3px 0 var(--hot)}
+.logo,header .btn{white-space:nowrap}@media(max-width:420px){.logo{font-size:20px}header .btn{padding:0 12px;font-size:14px}header .wrap{gap:10px}}
+
+.hero{background:var(--honey);color:var(--hink);padding-top:clamp(36px,5vw,72px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-weight:600;font-size:16px;margin-bottom:18px;display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--hink);border-radius:999px;padding:6px 14px}
+.kick b{color:var(--hot)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#fff 62%,#fff 92%,transparent 92%)}
+.hero .lead{color:#3d3526;max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15.5px;font-weight:500;color:#3d3526;list-style:none;padding:0;margin:0}
+.proof li{display:flex;gap:8px;align-items:center}
+.proof svg{flex:none}
+.scene{position:relative;min-height:500px;perspective:1100px}
+.comb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ping{position:absolute;background:#fff;color:var(--hink);border:2px solid var(--hink);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.35;box-shadow:5px 6px 0 rgba(22,19,14,.9);display:flex;gap:10px;align-items:flex-start;width:236px;transform:rotateY(-14deg) rotateX(6deg)}
+.ping b{display:block;font-size:15px}
+.ping i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--hot)}
+.ping.a{right:0;top:4%}
+.ping.b{left:0;bottom:14%;transform:rotateY(14deg) rotateX(6deg)}
+.ping.b i{background:var(--hink)}
+@keyframes bob{50%{translate:0 -8px}}
+.ping.a{animation:bob 5s ease-in-out infinite}.ping.b{animation:bob 6s ease-in-out 1s infinite}
+.scene small{position:absolute;right:0;bottom:0;font-size:13px;color:#5b4f2f}
+@media(max-width:520px){.scene{min-height:400px}.ping{width:205px;font-size:13px}.ping.a{top:0}.ping.b{bottom:10%}}
+
+.strip{background:var(--hink);color:#f6efdf;padding:30px max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+@media(max-width:800px){.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+.strip p{margin:0;font-size:16px;color:#cfc4ab}
+.strip b{display:block;color:#fff;font:800 21px Archivo,sans-serif;font-stretch:85%;margin-bottom:2px}
+
+.out .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:44px}
+@media(max-width:860px){.out .head{grid-template-columns:minmax(0,1fr)}}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:110px minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:860px){.row{grid-template-columns:72px minmax(0,1fr)}.row .det{grid-column:2}}
+.row h3{font-size:clamp(26px,2.6vw,34px)}
+.row .how{font-size:15.5px;color:var(--soft);margin:0}
+.row .how b{color:var(--ink);font-weight:600}
+.det ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.det li{padding-left:28px;position:relative}
+.det li::before{content:"";position:absolute;left:0;top:.42em;width:15px;height:14px;background:var(--honey);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.prism{width:100%;max-width:110px;height:auto}
+
+.proc{background:var(--night);color:#f6efdf}
+.proc .lead{color:#cfc4ab}
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px;align-items:end}
+@media(max-width:900px){.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stairs{grid-template-columns:minmax(0,1fr)}}
+.step{background:#211c13;border:1px solid #3a3222;border-radius:18px;padding:24px;box-shadow:0 14px 0 -6px #0c0a06}
+.step:nth-child(2){margin-bottom:24px}.step:nth-child(3){margin-bottom:48px}.step:nth-child(4){margin-bottom:72px;background:var(--honey);color:var(--hink);border-color:var(--honey);box-shadow:0 14px 0 -6px var(--honeyd)}
+@media(max-width:900px){.step{margin-bottom:0!important}}
+.step small{display:inline-block;font-weight:700;font-size:14px;color:var(--honey);margin-bottom:10px}
+.step:nth-child(4) small{color:#b83a0f}
+.step h3{color:inherit;font-size:24px}
+.step p{font-size:15.5px;color:#cfc4ab;margin:0}
+.step:nth-child(4) p{color:#3d3526}
+
+.why .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+.why dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 32px}
+@media(max-width:560px){.why dl{grid-template-columns:minmax(0,1fr)}}
+.why dt{font:800 22px Archivo,sans-serif;font-stretch:85%;margin-bottom:6px;padding-top:14px;border-top:3px solid var(--honey)}
+.why dd{margin:0;color:var(--soft);font-size:16px}
+
+.price{background:var(--tint)}
+.promo{display:inline-flex;align-items:center;background:var(--hot);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:16px;margin-bottom:18px;transform:rotate(-1.5deg)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;align-items:stretch}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--line)}
+.plan.hot{background:var(--honey);color:var(--hink);border-color:var(--hink);box-shadow:6px 6px 0 var(--hink)}
+.plan .who{color:var(--soft);font-size:15px;margin:0 0 4px}
+.plan.hot .who,.plan.hot li,.plan.hot .per{color:#3d3526}
+.was{margin:16px 0 0;font-size:15px;font-weight:700;color:var(--hot)}
+.was s{color:var(--soft);font-weight:500;margin-right:6px}
+.plan.hot .was{color:#b83a0f}.plan.hot .was s{color:#5b4f2f}
+.amt{font:900 clamp(38px,3.4vw,46px)/1 Archivo,sans-serif;font-stretch:80%;margin:4px 0 6px}
+.per{color:var(--soft);font-size:14.5px;margin:0}
+.plan ul{padding-left:18px;margin:18px 0 22px;color:var(--soft);font-size:15.5px}
+.plan li{margin:5px 0}
+.plan .btn{margin-top:auto;width:100%}
+.plan .btn.sec{border-color:var(--ink);color:var(--ink)}
+.tag{align-self:flex-start;background:var(--hink);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px;margin-bottom:12px}
+
+.calc{margin-top:44px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 48px;align-items:center}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc h3{font-size:28px}
+.calc label{display:grid;gap:8px;font-weight:600;font-size:15px;margin-top:16px}
+.calc select{font:16px Inter,sans-serif;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.calc input[type=range]{width:100%;accent-color:var(--hot);min-height:44px}
+.sum{display:grid;gap:12px}
+.bar{display:flex;height:22px;border-radius:8px;overflow:hidden;border:2px solid var(--ink)}
+.bar span{display:block;height:100%;transition:width .2s}
+.bar .s1{background:var(--ink)}.bar .s2{background:var(--honey)}
+.legend{display:flex;justify-content:space-between;gap:6px 12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+.legend b{color:var(--ink)}
+.tot{font:900 clamp(40px,4vw,54px)/1 Archivo,sans-serif;font-stretch:80%}
+.calc .note{font-size:14.5px;color:var(--soft);margin:0}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:800 21px Archivo,sans-serif;font-stretch:88%;padding:18px 40px 18px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;color:var(--hot)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+
+.contact{background:var(--honey);color:var(--hink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact .lead{color:#3d3526}
+.cinfo{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px;font-size:18px;font-weight:600}
+.cinfo span{display:block}
+.cinfo span:first-child{font-size:14px;font-weight:500;color:#5b4f2f}
+form{background:#fff;color:var(--hink);border:2px solid var(--hink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:8px 8px 0 var(--hink)}
+form label{font-size:14.5px;font-weight:600;display:grid;gap:6px}
+form input,form textarea,form select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #d9cfb7;background:#fff;color:var(--hink);min-height:48px;width:100%}
+form textarea{min-height:100px;resize:vertical}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
+form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:#57503f}
+.chk input{width:22px;min-height:22px;height:22px;margin-top:1px;flex:none}
+.hp{position:absolute;left:-9999px}
+#msgbox{display:none;border-radius:12px;padding:12px 14px;font-size:15px;background:#fff6dc;border:1.5px solid var(--honeyd)}
+#msgbox.err{background:#ffe9e1;border-color:var(--hot)}
+form .btn{width:100%}
+
+footer{background:var(--night);color:#cfc4ab;font-size:14.5px;padding:34px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff;margin:0}
+.pp{max-width:780px}.pp h1{font-size:clamp(36px,5vw,56px)}.pp h2{font-size:clamp(24px,3vw,30px);margin-top:1.4em}.pp ul{padding-left:20px}.pp li{margin:6px 0}.pp a:not(.btn){text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Hive Marketing, strona główna">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L26 8.5 V21.5 L15 28 L4 21.5 V8.5 Z" fill="#16130e"/><path d="M15 8 L20.5 11.2 V18.8 L15 22 L9.5 18.8 V11.2 Z" fill="#ffc629"/></svg>
+      Hive Marketing</a>
+    <nav aria-label="Główna"><a href="index.html#efekty">Co zyskasz</a><a href="index.html#jak">Jak działamy</a><a href="kalkulator.html">Ile zapytań</a><!-- link kalkulatora zapytań --><a href="index.html#cennik">Cennik</a><a href="index.html#pytania">Pytania</a></nav>
+    <a class="btn pri" href="index.html#kontakt">Darmowa rozmowa</a>
+  </div>
+</header>
+<main>
+<section class="band">
+<div class="wrap pp">
+<h1>Polityka prywatności</h1>
+<p class="lead">Obowiązuje od 14 grudnia 2026 r. Piszemy prosto: jakie dane zbieramy, po co i co możesz z nimi zrobić.</p>
+<h2>1. Kto jest administratorem danych</h2>
+<p>Administratorem Twoich danych osobowych jest Oliver Nawrocki, prowadzący markę Hive Marketing. We wszystkich sprawach dotyczących danych napisz na <a href="mailto:hive.agencja@gmail.com">hive.agencja@gmail.com</a>.</p>
+<h2>2. Jakie dane zbieramy</h2>
+<p>Tylko te, które sam wpiszesz w formularzu kontaktowym: imię, numer telefonu, opcjonalnie adres e-mail, branżę firmy, wybrany pakiet i treść wiadomości. Jeśli napiszesz do nas maila, przetwarzamy też dane z tej korespondencji.</p>
+<h2>3. Po co i na jakiej podstawie</h2>
+<ul>
+<li>Żeby odpowiedzieć na Twoje zapytanie i przygotować ofertę, czyli podjąć działania przed zawarciem umowy na Twoje żądanie (art. 6 ust. 1 lit. b RODO).</li>
+<li>Żeby prowadzić z Tobą dalszą korespondencję i ewentualnie bronić się przed roszczeniami, co jest naszym prawnie uzasadnionym interesem (art. 6 ust. 1 lit. f RODO).</li>
+</ul>
+<p>Podanie danych jest dobrowolne, ale bez imienia i telefonu nie będziemy mogli oddzwonić.</p>
+<h2>4. Jak długo przechowujemy dane</h2>
+<p>Do 12 miesięcy od ostatniego kontaktu, jeśli nie podpiszemy umowy. Jeśli zaczniemy współpracę, dane przechowujemy przez czas jej trwania, a potem przez okres wymagany przepisami (np. podatkowymi) lub do przedawnienia roszczeń.</p>
+<h2>5. Komu przekazujemy dane</h2>
+<p>Nie sprzedajemy danych i nie przekazujemy ich nikomu w celach marketingowych. Korzystamy z usług firm, które pomagają nam prowadzić stronę i pocztę:</p>
+<ul>
+<li>Web3Forms, który dostarcza zgłoszenia z formularza na naszą skrzynkę,</li>
+<li>Google (Gmail), w którym jest nasza skrzynka pocztowa,</li>
+<li>Netlify, który utrzymuje stronę na swoich serwerach i zapisuje techniczne logi (np. adres IP),</li>
+<li>Google Fonts, z którego strona pobiera czcionki (Google widzi wtedy adres IP Twojej przeglądarki).</li>
+</ul>
+<p>Część tych firm działa poza Europejskim Obszarem Gospodarczym, głównie w USA. Przekazanie odbywa się na podstawie decyzji Komisji Europejskiej (EU-US Data Privacy Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję.</p>
+<h2>6. Twoje prawa</h2>
+<p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz do sprzeciwu wobec przetwarzania opartego na naszym uzasadnionym interesie. Wystarczy mail na <a href="mailto:hive.agencja@gmail.com">hive.agencja@gmail.com</a>. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>).</p>
+<h2>7. Pliki cookies</h2>
+<p>Strona nie używa plików cookies analitycznych ani reklamowych. Jeśli to się zmieni, zaktualizujemy tę politykę i zapytamy Cię o zgodę tam, gdzie jest wymagana.</p>
+<h2>8. Zmiany polityki</h2>
+<p>Gdy coś się zmieni, na przykład dane administratora po założeniu firmy, zaktualizujemy tę stronę i datę na górze.</p>
+<p><a class="btn pri" href="index.html#kontakt">Wróć do formularza</a></p>
+</div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html">Hive Marketing</a>
+    <span>Agencja marketingowa dla małych firm · reklama na Facebooku, Instagramie i w Google</span>
+    <span>© 2026 Hive Marketing · <a href="polityka-prywatnosci.html">Polityka prywatności</a></span>
+  </div>
+</footer>
+</body>
+</html>
