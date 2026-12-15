@@ -5,3 +5,19 @@ Statyczna strona (bez budowania): `index.html` i `kalkulator.html`.
 - Hosting: Netlify, projekt `hive-marketing` (https://hive-marketing.netlify.app).
 - Formularz kontaktowy: Web3Forms, zgłoszenia na hive.agencja@gmail.com.
 - Zmiana na gałęzi `main` publikuje się automatycznie, gdy repo jest podpięte do Netlify.
+
+## SEO
+
+- Każda podstrona ma własny title, description, canonical, Open Graph (obrazek `og-image.png`) i dane strukturalne JSON-LD.
+- `sitemap.xml` i `robots.txt` (z linkiem do mapy strony), strona błędu `404.html`, nagłówki w `netlify.toml`.
+- Czcionki są na serwerze strony (`/fonts`), bez Google Fonts: szybciej i bez przesyłania IP odwiedzających do Google.
+
+### Zmiana domeny (np. na hivemarketing.pl)
+
+Adres strony jest wpisany w canonical, og:url, JSON-LD, `sitemap.xml` i `robots.txt`. Po podpięciu domeny w Netlify podmień go jednym poleceniem:
+
+```
+grep -rl 'hive-marketing.netlify.app' --include='*.html' --include='*.xml' --include='*.txt' . | xargs sed -i 's#https://hive-marketing.netlify.app#https://hivemarketing.pl#g'
+```
+
+Potem w Netlify ustaw nową domenę jako główną (stary adres przekieruje się sam) i dodaj ją w Google Search Console.
