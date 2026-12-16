@@ -16,3 +16,16 @@
   for = "/*.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Jeden adres dla Google: stary adres Netlify i www przekierowują na hivemarketing.pl.
+[[redirects]]
+  from = "https://hive-marketing.netlify.app/*"
+  to = "https://hivemarketing.pl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.hivemarketing.pl/*"
+  to = "https://hivemarketing.pl/:splat"
+  status = 301
+  force = true
