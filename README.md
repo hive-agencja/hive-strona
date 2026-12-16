@@ -2,6 +2,20 @@
 
 Statyczna strona (bez budowania): `index.html` i `kalkulator.html`.
 
-- Hosting: Netlify, projekt `hive-marketing` (https://hive-marketing.netlify.app).
+- Hosting: Netlify, projekt `hive-marketing`, domena https://hivemarketing.pl (www i adres hive-marketing.netlify.app przekierowują na nią).
 - Formularz kontaktowy: Web3Forms, zgłoszenia na hive.agencja@gmail.com.
 - Zmiana na gałęzi `main` publikuje się automatycznie, gdy repo jest podpięte do Netlify.
+
+## SEO
+
+- Każda podstrona ma własny title, description, canonical, Open Graph (obrazek `og-image.png`) i dane strukturalne JSON-LD.
+- `sitemap.xml` i `robots.txt` (z linkiem do mapy strony), strona błędu `404.html`, nagłówki w `netlify.toml`.
+- Czcionki są na serwerze strony (`/fonts`), bez Google Fonts: szybciej i bez przesyłania IP odwiedzających do Google.
+
+### Adres strony
+
+Główny adres to https://hivemarketing.pl (bez www). Jest wpisany w canonical, og:url, og:image, JSON-LD, `sitemap.xml` i `robots.txt`. Gdyby kiedyś się zmienił, podmień go jednym poleceniem:
+
+```
+grep -rl 'https://hivemarketing.pl' --include='*.html' --include='*.xml' --include='*.txt' . | xargs sed -i 's#https://hivemarketing.pl#https://NOWY-ADRES#g'
+```
