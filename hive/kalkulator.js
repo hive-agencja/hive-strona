@@ -36,7 +36,8 @@ class HiveKalkulator extends HTMLElement{
    .group .hint{margin-top:6px}
    .select.small>span{display:none}.select.small select{padding-left:16px}
    .discount{margin:0;font-weight:600;font-size:.95rem;min-height:0;gap:10px}
-   .discount input{width:19px;height:19px;accent-color:var(--text)}
+   .discount,.group>label.discount{display:flex;align-items:center;gap:12px;line-height:1.35}
+   .discount input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--text)}
    .breakeven{font-size:.93rem;margin-top:12px;color:#302910}
    .own .srcs{margin:0;padding:0 0 22px;list-style:none;display:grid;gap:14px}
    .own .srcs li{background:#f6f6f3;border-radius:12px;padding:12px 16px;font-size:.93rem;color:var(--text)}
