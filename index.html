@@ -291,7 +291,7 @@
  ]
 }
 </script>
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600 900; font-stretch: 75% 100%; font-display: swap; src: url(/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -477,6 +477,7 @@ footer .logo{color:#fff;margin:0}
 footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4ab}
 </style>
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="look.css">
 </head>
 <body>
 
@@ -503,22 +504,30 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
         <a class="btn sec" href="#cennik">Ile to kosztuje?</a>
       </div>
       <ul class="proof">
-        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13.5 L15 4.5" fill="none" stroke="#16130e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bez długich umów</li>
-        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13.5 L15 4.5" fill="none" stroke="#16130e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Konta reklamowe zostają Twoje</li>
-        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13.5 L15 4.5" fill="none" stroke="#16130e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Raport po ludzku, co miesiąc</li>
+        <li>Bez długich umów</li>
+        <li>Konta reklamowe zostają Twoje</li>
+        <li>Raport po ludzku, co miesiąc</li>
       </ul>
     </div>
-    <div class="scene" aria-hidden="true">
+    <div class="scene">
       <svg class="comb" id="comb" viewBox="0 0 560 500" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="ping a"><i><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5 L7.5 2.5 L8.8 6 L7 7.3 C7.8 9 9 10.2 10.7 11 L12 9.2 L15.5 10.5 V13 C15.5 14.4 14.4 15.5 13 15.5 C7.2 15.2 2.8 10.8 2.5 5 C2.5 3.6 3.6 2.5 5 2.5 Z" fill="#fff"/></svg></i><div><b>Nowy telefon</b>Pani Anna pyta o wolny termin w sobotę</div></div>
-      <div class="ping b"><i><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2.5" y="4" width="13" height="10" rx="2" fill="none" stroke="#ffc629" stroke-width="2"/><path d="M3 5 L9 10 L15 5" fill="none" stroke="#ffc629" stroke-width="2"/></svg></i><div><b>Nowe zapytanie</b>Z formularza na stronie, 3 minuty temu</div></div>
-      <small>Ilustracja, przykładowe powiadomienia</small>
+      <figure class="sheet">
+        <figcaption><b>Raport za miesiąc</b><span>Wzór, który dostajesz co miesiąc</span></figcaption>
+        <dl>
+          <div><dt>Ile osób zobaczyło reklamę</dt><dd></dd></div>
+          <div><dt>Ile osób zadzwoniło lub napisało</dt><dd></dd></div>
+          <div><dt>Ile kosztował jeden kontakt</dt><dd></dd></div>
+          <div><dt>Co poprawiamy w kolejnym miesiącu</dt><dd></dd></div>
+        </dl>
+        <small>Puste pola wypełnimy liczbami z Twojej kampanii.</small>
+      </figure>
     </div>
   </div>
 </section>
 
 <section class="strip" aria-label="Z czym przychodzą do nas firmy">
   <div class="wrap">
+    <p class="sh">Z czym przychodzą do nas firmy</p>
     <p><b>„Klienci są, ale nie u mnie”</b>Ludzie szukają usług w telefonie. Jeśli Cię tam nie ma, wybierają konkurencję.</p>
     <p><b>„Próbowałem, nie działało”</b>Przycisk „Promuj post” rzadko przyprowadza klientów. Liczy się dobre ustawienie reklamy.</p>
     <p><b>„Nie mam na to czasu”</b>I nie musisz mieć. Zrobimy wszystko, Ty dostajesz telefony i krótki raport.</p>
@@ -567,7 +576,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
 <section class="band why">
   <div class="wrap">
     <div>
-      <h2>Mała agencja reklamowa. Duża uwaga dla Twojej firmy.</h2>
+      <h2>Mała agencja, z którą rozmawiasz bezpośrednio</h2>
       <p class="lead">Nie jesteś u nas jednym z setek klientów. Rozmawiasz z osobą, która sama prowadzi Twoje reklamy.</p>
     </div>
     <dl>

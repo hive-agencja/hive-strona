@@ -1,0 +1,76 @@
+/* Hive Marketing: poglądowe poprawki wyglądu (mniej „AI-owych” schematów).
+   Ładowany po style głównych i mobile.css, więc tylko nadpisuje. Usunięcie tego pliku
+   (i linku do niego) przywraca poprzedni wygląd. */
+
+/* 1. Font tekstu: Atkinson Hyperlegible Next zamiast Inter (nagłówki zostają w Archivo) */
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/atkinson-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/atkinson-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--txt:'Atkinson Hyperlegible Next',system-ui,sans-serif}
+body,.btn,.calc select,form input,form textarea,form select,.mbar a,header nav .menu-cta,header nav a::after{font-family:var(--txt)}
+
+/* 2. Tło: ciepły papier zamiast czystej bieli */
+:root{--bg:light-dark(#faf6ec,#15120c);--card:light-dark(#fffdf7,#1d1910)}
+form,.kick{background:#fffdf7}
+
+/* 3. Ostrzejsze rogi zamiast miękkich zaokrągleń */
+.btn,.kick,.plan,.calc,form,form input,form textarea,form select,.calc select,.step,.tag,.promo,.bar,
+.burger,header nav .menu-cta,.mbar,.mbar a,.row,.plans .plan,.cinfo li,#msgbox{border-radius:4px}
+
+/* 4. Bez cieni pod przyciskami i kartami */
+.btn.pri,header .btn,.plan,.plan.hot,form,.step,.step:nth-child(4),.burger,header nav .menu-cta,.row{box-shadow:none}
+
+/* 5. Najechanie myszką: zmiana koloru zamiast podskakiwania */
+.btn{transition:background-color .15s,color .15s,border-color .15s}
+.btn.pri:hover{transform:none;box-shadow:none;background:var(--hot);border-color:var(--hot)}
+.btn.sec:hover{background:var(--hink);color:#fff}
+.plan .btn.sec:hover{background:var(--ink);color:var(--bg)}
+
+/* 6. Hero: wzór raportu zamiast wymyślonych powiadomień */
+.proof{gap:6px 0}
+.proof li{gap:0}
+.proof li+li::before{content:"/";margin:0 12px;color:#8a7a52}
+.sheet{position:absolute;right:0;top:6%;width:min(300px,62%);margin:0;background:#fffdf7;color:var(--hink);border:2px solid var(--hink);border-radius:4px;padding:16px 18px 6px;font-size:14px;line-height:1.35}
+.sheet figcaption{border-bottom:2px solid var(--hink);padding-bottom:8px;margin-bottom:4px}
+.sheet figcaption b{display:block;font:800 19px Archivo,sans-serif;font-stretch:85%}
+.sheet figcaption span{color:#5b4f2f;font-size:13px}
+.sheet dl{margin:0}
+.sheet dl div{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:end;padding:9px 0;border-bottom:1px solid #e4dac2}
+.sheet dl div:last-child{border-bottom:0}
+.sheet dt{color:#3d3526}
+.sheet dd{margin:0;height:18px;border-bottom:1.5px dashed #a8987a}
+.sheet small{position:static;display:block;font-size:12.5px;color:#5b4f2f;padding:8px 0 10px;border-top:2px solid var(--hink)}
+.strip .swipe{display:none}
+@media(min-width:761px){.swipe{display:none}} /* podpowiedź „przesuń palcem” tylko na telefonie */
+
+/* 7. Pasek „z czym przychodzą firmy”: lista zamiast trzech kafelków w rzędzie */
+.strip .wrap{display:block;max-width:1240px}
+.strip .sh{font:800 15px var(--txt);letter-spacing:.08em;text-transform:uppercase;color:var(--honey);margin:0 0 6px}
+.strip .wrap>p:not(.sh){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 40px;align-items:baseline;max-width:none;padding:14px 0;border-top:1px solid #3a3222}
+.strip .wrap>p:not(.sh) b{margin:0}
+
+/* 8. Listy w „Co zyskujesz”: zwykłe linie zamiast ikon-punktorów */
+.det ul{gap:0;border-top:1px solid var(--line)}
+.det li{padding:9px 0;border-bottom:1px solid var(--line)}
+.det li::before{display:none}
+
+/* Telefon: te same zasady (bez karuzeli w pasku, bez kolorowego paska z boku) */
+@media(max-width:760px){
+  .sheet{position:relative;right:auto;top:auto;width:100%;margin-top:16px}
+  .scene{min-height:0}
+  .scene .comb{opacity:.35}
+  .proof{display:grid;gap:4px}
+  .proof li{background:none;border:0;padding:0;font-size:14.5px}
+  .proof li+li::before{content:none}
+  .strip{padding:26px max(5vw,16px)}
+  .strip .wrap{display:block;overflow:visible;padding:0}
+  .strip .sh{flex:none;background:none;border:0;padding:0;font-size:13.5px}
+  .strip .wrap>p:not(.sh){display:block;background:none;border:0;border-top:1px solid #3a3222;border-radius:0;padding:14px 0}
+  .strip .wrap>p:not(.sh) b{margin-bottom:4px}
+  .strip .dots,.strip .swipe{display:none}
+  .row{border-radius:4px}
+  .det ul{display:grid}
+  .det li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-size:15px}
+  .why dl>div{border-left:0;border-top:3px solid var(--honey);border-radius:0;background:none;padding:12px 0 0}
+  .plan,.plan.hot,form{box-shadow:none}
+  .mbar{box-shadow:none;border:2px solid #4a4130}
+}
