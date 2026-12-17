@@ -27,5 +27,5 @@ Testy 7/7; Chromium 320/390/768/1440 px bez poziomego przewijania i błędów; w
 Revert commitów PR #4.
 
 ## Zmiana 17.12 (PR po #4): szacunek bez danych, opcjonalne „1 na N”
-- Decyzja Piotra: przy braku danych kalkulator też szacuje zapytania i klientów. Kolejność źródeł kosztu zapytania (`pickPrices` w `hive/zysk.js`): ta branża i kanał → ta branża, kampanie opisane niepełnie (`kind: null`) → ta branża, drugi kanał → podobna branża (`similar` w config) → środkowa połowa wyników z kanału (inna branża). Wszystko poza pierwszym poziomem ma etykietę „szacunek orientacyjny” i opis w notce i w „Skąd te liczby?”.
+- Decyzja Piotra: przy braku danych kalkulator też szacuje zapytania i klientów. Kolejność źródeł kosztu zapytania (`pickPrices` w `hive/zysk.js`): ta branża i kanał → ta branża, kampanie opisane niepełnie (`kind: null`) → ta branża, drugi kanał → podobna branża (`similar` w config) → środkowa połowa wyników z kanału (inna branża). Wszystko poza pierwszym poziomem ma etykietę „szacunek orientacyjny” i opis w notce pod kalkulatorem. Sekcja „Skąd te liczby?” usunięta (decyzja Piotra).
 - „Ilu pytających kupuje” jest teraz opcjonalne (pole do zaznaczenia). Bez zaznaczenia kalkulator przyjmuje przykład z `closeEvery`/`closeEverySector` i pisze to w wyniku.

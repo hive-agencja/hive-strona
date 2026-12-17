@@ -104,10 +104,6 @@ class HiveKalkulator extends HTMLElement{
     </section>
    </div>
    <div class="under"><span>${ico("info",17)}<span id="note"></span></span><a href="${esc(cfg.pricing)}">Cennik</a></div>
-   <details class="own panel" id="own">
-    <summary><span class="ticon">${ico("book",22)}</span><span>Skąd te liczby?</span>${ico("down",22)}</summary>
-    <div class="ownBody" id="sources"></div>
-   </details>
   </div></div>`;
 
   let sector, channel, promo=false;
@@ -149,7 +145,7 @@ class HiveKalkulator extends HTMLElement{
     const msg={budget:"Wpisz miesięczny budżet",margin:"Wpisz, ile zarabiasz na kliencie",every:"Wybierz, ilu pytających kupuje",fee:"Budżet jest niższy niż obsługa"}[r.error];
     set("answerUnit",msg);
     set("why",r.error==="fee"?`Obsługa ${cfg.packages[channel].name} kosztuje ${zl(f)} miesięcznie. Zwiększ budżet albo wybierz inny kanał.`:"");
-    last={text:"",ok:false};renderSources(pick);return;
+    last={text:"",ok:false};return;
    }
    set("total",zl(budget));
    $("fill").style.width=Math.max(0,Math.min(100,r.ads/budget*100))+"%";
@@ -192,14 +188,7 @@ class HiveKalkulator extends HTMLElement{
     set("note",`Szacunek ${LEVEL[pick.level]} (od ${zl(r.cheap)} do ${zl(r.dear)} za zapytanie). To nie gwarancja: wynik zależy od oferty, cen i tego, jak szybko odpowiadasz klientom.`);
     text=`Branża: ${branch()[0]}. Kanał: ${cfg.packages[channel].name}. Budżet: ${zl(budget)} netto/mies. (reklama ${zl(r.ads)}, obsługa ${zl(f)}). Zarobek na kliencie: ${zl(margin)}, kupuje ${own?"":"(założenie) "}1 na ${every} pytających. ${rough?"Szacunek orientacyjny":"Szacunek"} kalkulatora: ok. ${leadsTxt}, ${clientsTxt}, wynik od ${zl(p.low)} do ${zl(p.high)} miesięcznie.`;
    }
-   last={text,ok:true};renderSources(pick);
-  }
-  function renderSources(pick){
-   const box=$("sources"),list=pick.list;
-   const intro=`<p class="lead">Liczymy tak: budżet na reklamę ÷ koszt jednego zapytania = liczba zapytań. Zapytania ÷ „1 na ile pytających kupuje” = nowi klienci. Klienci × Twój zarobek − cały budżet = zysk.</p>`;
-   const extra=pick.level==="branza"?"":`<p class="lead">Dla wybranej branży i kanału nie mamy pełnych danych, więc wynik jest orientacyjny: ${esc(LEVEL[pick.level].replace(/^orientacyjnie: /,""))}. Poniżej przykłady, z których korzystamy.</p>`;
-   if(!list.length){box.innerHTML=intro+extra;return;}
-   box.innerHTML=intro+extra+`<ul class="srcs">${list.map(c=>`<li><b>${esc(c.title)}: ${esc(zl(c.price).replace(" zł",""))} zł za ${esc(c.unit)}</b>${esc(c.desc)}<small>${esc(c.caveat)} Źródło: ${esc(c.publisher)}, ${esc(c.period)}.</small></li>`).join("")}</ul>`;
+   last={text,ok:true};
   }
   // Zdarzenia
   $("sector").addEventListener("change",changeSector);
