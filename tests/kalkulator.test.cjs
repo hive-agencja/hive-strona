@@ -30,7 +30,7 @@ test("salon, Facebook i Instagram: 2 000 zł, 450 zł na kliencie, 1 na 2", () =
   assert.equal(r.breakEven, 5);
 });
 
-test("brak danych: tylko próg opłacalności", () => {
+test("pusta lista cen: tylko próg opłacalności", () => {
   const r = estimate({budget: 200000, fee: 49900, margin: 70000, every: 5, prices: []});
   assert.equal(r.data, false);
   assert.equal(r.breakEven, 3);
@@ -51,5 +51,19 @@ test("przykłady bez rodzaju zdarzenia nie wchodzą do szacunku", () => {
 test("pliki komponentu istnieją", () => {
   for (const file of ["config.js", "zysk.js", "kalkulator.js", "style.css", "calendar.svg", "bee.svg"]) {
     assert.ok(fs.statSync(path.join(__dirname, "../hive", file)).size > 0);
+  }
+});
+
+test("brak danych: szacunek z najbliższego źródła", () => {
+  const {pickPrices} = require("../hive/zysk.js");
+  assert.equal(pickPrices(cfg, "salon", "meta").level, "branza");
+  assert.equal(pickPrices(cfg, "air", "google").level, "przyblizone");
+  assert.equal(pickPrices(cfg, "salon", "google").level, "inny-kanal");
+  assert.equal(pickPrices(cfg, "pump", "google").level, "podobna");
+  const other = pickPrices(cfg, "other", "google");
+  assert.equal(other.level, "ogolne");
+  assert.equal(other.prices.length, 2);
+  for (const sec of Object.keys(cfg.sectors)) for (const ch of ["meta", "google", "both"]) {
+    assert.ok(pickPrices(cfg, sec, ch).prices.length > 0, sec + " " + ch);
   }
 });

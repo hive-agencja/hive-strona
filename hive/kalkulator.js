@@ -44,6 +44,8 @@ class HiveKalkulator extends HTMLElement{
    .own .srcs small{display:block;color:var(--muted);margin-top:4px}
    .own .lead{color:var(--muted);margin:0 0 14px}
    .pageBody{padding-bottom:8px}
+   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+   .est{display:inline-block;font-size:.8rem;font-weight:700;background:#16130e;color:#ffc629;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
   </style>
   <div class="shell" lang="pl"><div class="wrap pageBody">
    <div class="intro">
@@ -72,9 +74,12 @@ class HiveKalkulator extends HTMLElement{
       <p class="hint" id="marginHelp">Cena minus Twoje koszty. Jeśli klient wraca, licz kilka wizyt, np. 3 × 150 zł = 450 zł.</p>
      </div>
      <div class="group">
-      <label for="every">Ilu pytających zostaje Twoimi klientami?</label>
+      <label class="discount"><input type="checkbox" id="knowEvery">Wiem, ilu pytających u mnie kupuje (dokładniejszy wynik)</label>
+      <div id="everyBox" hidden>
+      <label for="every" class="sr">Ilu pytających zostaje Twoimi klientami?</label>
       <div class="select small"><span></span><select id="every">${EVERY.map(v=>`<option value="${v}">${v===2?"Co drugi (1 na 2)":"1 na "+v+" pytających"}</option>`).join("")}</select>${ico("down",21)}</div>
       <p class="hint" id="everyHelp">Np. 1 na 3: z trzech osób, które zadzwonią lub napiszą, jedna kupi. Ustaw tak, jak jest u Ciebie.</p>
+      </div>
      </div>
      ${promoOn?`<label class="discount"><input type="checkbox" id="promo">Rabat −${cfg.promo.percent}% na obsługę (pierwsze 5 firm)</label>`:""}
      <button type="button" class="mobileResult" id="jump">Pokaż wynik</button>
@@ -109,11 +114,14 @@ class HiveKalkulator extends HTMLElement{
   const branch=()=>cfg.sectors[sector];
   const parseIn=id=>Z.parse($(id).value);
   const fee=()=>Z.serviceFee(cfg.packages[channel].fee,promo?cfg.promo.percent:0);
-  function cases(){
-   const refs=branch()[4]||{};
-   const keys=channel==="both"?["meta","google"]:[channel];
-   return keys.flatMap(k=>(refs[k]||[]).map(id=>cfg.cases[id])).filter(c=>c&&c.kind);
-  }
+  const defaultEvery=()=>(cfg.closeEverySector||{})[sector]||(cfg.closeEvery||{})[branch()[2]]||5;
+  const LEVEL={
+   branza:"na podstawie kosztu jednego zapytania w kampaniach tej branży w Polsce",
+   przyblizone:"orientacyjnie: na podstawie kampanii tej branży w Polsce, opisanych niepełnie",
+   "inny-kanal":"orientacyjnie: dla tego kanału brak danych, przyjęliśmy koszt zapytania tej branży z drugiego kanału",
+   podobna:"orientacyjnie: dla tej branży brak danych, przyjęliśmy koszt zapytania w podobnej branży",
+   ogolne:"orientacyjnie: dla tej branży brak danych, przyjęliśmy typowy koszt zapytania w tym kanale z różnych branż w Polsce"
+  };
   function setSlider(){
    const v=parseIn("amount"),s=$("slider");
    if(v!==null)s.value=Math.min(10000,Math.max(1000,Math.round(v/100)));
@@ -123,13 +131,15 @@ class HiveKalkulator extends HTMLElement{
    sector=$("sector").value;
    channel=branch()[1];$("channel").value=channel;
    $("margin").value=n(branch()[3]/100);$("marginSample").hidden=false;
-   $("every").value=String((cfg.closeEverySector||{})[sector]||(cfg.closeEvery||{})[branch()[2]]||5);
+   $("every").value=String(defaultEvery());
    render();
   }
   let last={text:"",ok:false};
   function render(){
-   const budget=parseIn("amount"),margin=parseIn("margin"),every=Number($("every").value);
-   const f=fee(),list=cases(),r=Z.estimate({budget,fee:f,margin,every,prices:list.map(c=>c.price)});
+   const own=$("knowEvery").checked;
+   const budget=parseIn("amount"),margin=parseIn("margin"),every=own?Number($("every").value):defaultEvery();
+   const pick=Z.pickPrices(cfg,sector,channel),list=pick.list,rough=pick.level!=="branza";
+   const f=fee(),r=Z.estimate({budget,fee:f,margin,every,prices:pick.prices});
    const vis=$("visual");vis.classList.remove("long","verylong","empty");
    $("money").hidden=!!r.error;
    set("note","Kwoty netto za miesiąc. Budżet na reklamę płacisz bezpośrednio Facebookowi lub Google, obsługę nam.");
@@ -139,7 +149,7 @@ class HiveKalkulator extends HTMLElement{
     const msg={budget:"Wpisz miesięczny budżet",margin:"Wpisz, ile zarabiasz na kliencie",every:"Wybierz, ilu pytających kupuje",fee:"Budżet jest niższy niż obsługa"}[r.error];
     set("answerUnit",msg);
     set("why",r.error==="fee"?`Obsługa ${cfg.packages[channel].name} kosztuje ${zl(f)} miesięcznie. Zwiększ budżet albo wybierz inny kanał.`:"");
-    last={text:"",ok:false};renderSources(list);return;
+    last={text:"",ok:false};renderSources(pick);return;
    }
    set("total",zl(budget));
    $("fill").style.width=Math.max(0,Math.min(100,r.ads/budget*100))+"%";
@@ -158,41 +168,44 @@ class HiveKalkulator extends HTMLElement{
     text=`Branża: ${branch()[0]}. Kanał: ${cfg.packages[channel].name}. Budżet: ${zl(budget)} netto/mies. (reklama ${zl(r.ads)}, obsługa ${zl(f)}). Zarobek na kliencie: ${zl(margin)}. Reklama zwraca się od ${n(be)} klientów miesięcznie.`;
    } else {
     const p=r.profit,c=r.clients,l=r.leads;
+    const everyTxt=own?"":` Przyjęliśmy, że kupuje ok. 1 na ${every} pytających. Zaznacz pole po lewej, by wpisać swoje.`;
     const clientsTxt=`${range(c.low,c.high)} ${pl(c.high,"nowego klienta","nowych klientów","nowych klientów")}`;
     const leadsTxt=`${range(l.low,l.high)} ${pl(l.high,"zapytania","zapytań","zapytań")}`;
     if(p.high>0){
-     set("answerTitle","Szacunkowo możesz zarobić na czysto");
+     $("answerTitle").innerHTML="Szacunkowo możesz zarobić na czysto"+(rough?'<span class="est">szacunek orientacyjny</span>':"");
      const H=n(Math.round(p.high/100)),L=n(Math.round(p.low/100));
      set("bigval",p.low<=0?"do +"+H+" zł":L===H?"+"+H+" zł":"+"+L+"–"+H+" zł");
      set("answerUnit","miesięcznie, po opłaceniu reklamy i obsługi");
      vis.classList.add("long");
-     set("why",`Z ok. ${clientsTxt} (ok. ${leadsTxt}).`+(p.low<=0?` W słabszym miesiącu reklama może tylko się zwrócić albo nie dobić do progu.`:"")+lowTxt);
+     set("why",`Z ok. ${clientsTxt} (ok. ${leadsTxt}).`+everyTxt+(p.low<=0?` W słabszym miesiącu reklama może tylko się zwrócić albo nie dobić do progu.`:"")+lowTxt);
     } else if(c.high===0){
      vis.classList.add("long");
      set("answerTitle","Przy tym budżecie reklama da ok.");
      set("bigval",range(l.low,l.high));set("answerUnit",pl(l.high,"zapytanie","zapytania","zapytań")+" miesięcznie");
-     set("why",`Skoro kupuje 1 na ${every} pytających, to jeszcze za mało na pewną sprzedaż. Zwiększ budżet albo porozmawiajmy, jak dojść do pierwszego klienta.`+lowTxt);
+     set("why",`Skoro kupuje ok. 1 na ${every} pytających, to jeszcze za mało na pewną sprzedaż. Zwiększ budżet albo porozmawiajmy, jak dojść do pierwszego klienta.`+lowTxt);
     } else {
      vis.classList.add("long");
      set("answerTitle","Przy tych liczbach reklama da ok.");
      set("bigval",range(c.low,c.high));set("answerUnit",pl(c.high,"nowego klienta","nowych klientów","nowych klientów")+" miesięcznie");
-     set("why",`To jeszcze za mało, żeby pokryć ${zl(budget)} budżetu. Sprawdź wyższą kwotę za klienta, inny kanał albo porozmawiajmy, co poprawić.`+lowTxt);
+     set("why",`Z ok. ${leadsTxt}.`+everyTxt+` To jeszcze za mało, żeby pokryć ${zl(budget)} budżetu. Sprawdź wyższą kwotę za klienta, inny kanał albo porozmawiajmy, co poprawić.`+lowTxt);
     }
-    set("note",`Szacunek na podstawie kosztu jednego zapytania w kampaniach w Polsce (od ${zl(r.cheap)} do ${zl(r.dear)}). To nie gwarancja: wynik zależy od oferty, cen i tego, jak szybko odpowiadasz klientom.`);
-    text=`Branża: ${branch()[0]}. Kanał: ${cfg.packages[channel].name}. Budżet: ${zl(budget)} netto/mies. (reklama ${zl(r.ads)}, obsługa ${zl(f)}). Zarobek na kliencie: ${zl(margin)}, kupuje 1 na ${every} pytających. Szacunek kalkulatora: ok. ${leadsTxt}, ${clientsTxt}, wynik od ${zl(p.low)} do ${zl(p.high)} miesięcznie.`;
+    set("note",`Szacunek ${LEVEL[pick.level]} (od ${zl(r.cheap)} do ${zl(r.dear)} za zapytanie). To nie gwarancja: wynik zależy od oferty, cen i tego, jak szybko odpowiadasz klientom.`);
+    text=`Branża: ${branch()[0]}. Kanał: ${cfg.packages[channel].name}. Budżet: ${zl(budget)} netto/mies. (reklama ${zl(r.ads)}, obsługa ${zl(f)}). Zarobek na kliencie: ${zl(margin)}, kupuje ${own?"":"(założenie) "}1 na ${every} pytających. ${rough?"Szacunek orientacyjny":"Szacunek"} kalkulatora: ok. ${leadsTxt}, ${clientsTxt}, wynik od ${zl(p.low)} do ${zl(p.high)} miesięcznie.`;
    }
-   last={text,ok:true};renderSources(list);
+   last={text,ok:true};renderSources(pick);
   }
-  function renderSources(list){
-   const box=$("sources");
+  function renderSources(pick){
+   const box=$("sources"),list=pick.list;
    const intro=`<p class="lead">Liczymy tak: budżet na reklamę ÷ koszt jednego zapytania = liczba zapytań. Zapytania ÷ „1 na ile pytających kupuje” = nowi klienci. Klienci × Twój zarobek − cały budżet = zysk.</p>`;
-   if(!list.length){box.innerHTML=intro+`<p class="lead">Dla tej branży i kanału nie mamy jeszcze co najmniej jednego porównywalnego wyniku z polskiej kampanii.</p>`;return;}
-   box.innerHTML=intro+`<ul class="srcs">${list.map(c=>`<li><b>${esc(c.title)}: ${esc(zl(c.price).replace(" zł",""))} zł za ${esc(c.unit)}</b>${esc(c.desc)}<small>${esc(c.caveat)} Źródło: ${esc(c.publisher)}, ${esc(c.period)}.</small></li>`).join("")}</ul>`;
+   const extra=pick.level==="branza"?"":`<p class="lead">Dla wybranej branży i kanału nie mamy pełnych danych, więc wynik jest orientacyjny: ${esc(LEVEL[pick.level].replace(/^orientacyjnie: /,""))}. Poniżej przykłady, z których korzystamy.</p>`;
+   if(!list.length){box.innerHTML=intro+extra;return;}
+   box.innerHTML=intro+extra+`<ul class="srcs">${list.map(c=>`<li><b>${esc(c.title)}: ${esc(zl(c.price).replace(" zł",""))} zł za ${esc(c.unit)}</b>${esc(c.desc)}<small>${esc(c.caveat)} Źródło: ${esc(c.publisher)}, ${esc(c.period)}.</small></li>`).join("")}</ul>`;
   }
   // Zdarzenia
   $("sector").addEventListener("change",changeSector);
   $("channel").addEventListener("change",()=>{channel=$("channel").value;render();});
   $("every").addEventListener("change",render);
+  $("knowEvery").addEventListener("change",e=>{$("everyBox").hidden=!e.target.checked;render();});
   if(promoOn)$("promo").addEventListener("change",e=>{promo=e.target.checked;render();});
   $("amount").addEventListener("input",()=>{setSlider();render();});
   $("slider").addEventListener("input",e=>{$("amount").value=n(Number(e.target.value));setSlider();render();});
