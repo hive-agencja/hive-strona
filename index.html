@@ -485,7 +485,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
     <a class="logo" href="#top" aria-label="Hive Marketing, strona główna">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L26 8.5 V21.5 L15 28 L4 21.5 V8.5 Z" fill="#16130e"/><path d="M15 8 L20.5 11.2 V18.8 L15 22 L9.5 18.8 V11.2 Z" fill="#ffc629"/></svg>
       Hive Marketing</a>
-    <nav aria-label="Główna"><a href="#efekty">Co zyskasz</a><a href="#jak">Jak działamy</a><a href="kalkulator.html">Ile zapytań</a><!-- link kalkulatora zapytań --><a href="#cennik">Cennik</a><a href="#pytania">Pytania</a></nav>
+    <nav aria-label="Główna"><a href="#efekty">Co zyskasz</a><a href="#jak">Jak działamy</a><a href="kalkulator.html">Kalkulator zysku</a><!-- link kalkulatora zapytań --><a href="#cennik">Cennik</a><a href="#pytania">Pytania</a></nav>
     <a class="btn pri" href="#kontakt">Darmowa rozmowa</a>
   </div>
 </header>
@@ -582,8 +582,8 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
 <section class="band" id="zapytania" style="background:var(--tint)">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
     <div>
-      <h2 style="margin-bottom:.3em">Ile zapytań może dać Ci reklama?</h2>
-      <p class="lead" style="margin:0">Wybierz branżę i budżet. Pokażemy, ile telefonów i formularzy dostały podobne firmy w Polsce.</p>
+      <h2 style="margin-bottom:.3em">Ile możesz zarobić na reklamie?</h2>
+      <p class="lead" style="margin:0">Wpisz budżet i to, ile zarabiasz na kliencie. Pokażemy szacunkowy zysk i liczbę nowych klientów.</p>
     </div>
     <a class="btn pri" href="kalkulator.html">Sprawdź w kalkulatorze</a>
   </div>
@@ -686,7 +686,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
   <div class="wrap">
     <a class="logo" href="#top">Hive Marketing</a>
     <span>Agencja marketingowa dla małych firm · reklama na Facebooku, Instagramie i w Google · Wołomin, Marki, Ząbki, Kobyłka, Radzymin i cała Polska</span>
-    <nav aria-label="Stopka" class="fnav"><a href="/#cennik">Cennik</a><a href="/kalkulator.html">Kalkulator zapytań</a><a href="/#pytania">Pytania</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Polityka prywatności</a></nav>
+    <nav aria-label="Stopka" class="fnav"><a href="/#cennik">Cennik</a><a href="/kalkulator.html">Kalkulator zysku</a><a href="/#pytania">Pytania</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Polityka prywatności</a></nav>
     <span>© 2026 Hive Marketing · Wszelkie prawa zastrzeżone</span>
   </div>
 </footer>
@@ -757,6 +757,11 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
     sb.disabled=false;sb.textContent='Wyślij, oddzwonimy';
   });
 }
+</script>
+<script>
+/* KALKULATOR: wynik z kalkulator.html trafia do pola wiadomości (tylko w tej karcie, bez wysyłki). */
+(function(){try{var t=sessionStorage.getItem("hive-kalkulator"),m=document.getElementById("msg");
+if(t&&m&&!m.value.trim()){m.value="Wynik z kalkulatora: "+t;}sessionStorage.removeItem("hive-kalkulator");}catch(e){}})();
 </script>
 </body>
 </html>

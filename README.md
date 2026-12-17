@@ -19,3 +19,7 @@ Główny adres to https://hivemarketing.pl (bez www). Jest wpisany w canonical, 
 ```
 grep -rl 'https://hivemarketing.pl' --include='*.html' --include='*.xml' --include='*.txt' . | xargs sed -i 's#https://hivemarketing.pl#https://NOWY-ADRES#g'
 ```
+
+## Kalkulator opłacalności
+
+`kalkulator.html` osadza komponent `<hive-kalkulator>` z folderu `hive/`: obliczenia w `hive/zysk.js`, widok w `hive/kalkulator.js`, ceny i dane branżowe w `hive/config.js` (kwoty w groszach). Testy: `node --test tests/kalkulator.test.cjs`.

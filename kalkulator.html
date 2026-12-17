@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulator: ile zapytań da reklama na Facebooku i w Google</title>
-<meta name="description" content="Sprawdź za darmo, ile zapytań od klientów może dać Twojej firmie reklama w Google lub na Facebooku przy danym budżecie. Szacunek na danych z kampanii w Polsce.">
+<title>Kalkulator zysku z reklamy: ile możesz zarobić? | Hive Marketing</title>
+<meta name="description" content="Darmowy kalkulator zysku z reklamy na Facebooku, Instagramie i w Google: wpisz budżet i zarobek na kliencie, a zobaczysz szacunkowy zysk i liczbę nowych klientów. Na danych z kampanii w Polsce.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://hivemarketing.pl/kalkulator.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="Hive Marketing">
-<meta property="og:title" content="Ile zapytań może dać Ci reklama? Kalkulator Hive Marketing">
-<meta property="og:description" content="Wybierz branżę i budżet. Zobacz, ile zapytań dostały podobne firmy w Polsce.">
+<meta property="og:title" content="Kalkulator zysku z reklamy: ile możesz zarobić? | Hive Marketing">
+<meta property="og:description" content="Wpisz budżet albo cel i zobacz, ilu dodatkowych klientów potrzeba, żeby reklama się zwróciła.">
 <meta property="og:url" content="https://hivemarketing.pl/kalkulator.html">
 <meta property="og:image" content="https://hivemarketing.pl/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
  "@graph": [
   {
    "@type": "WebApplication",
-   "name": "Kalkulator zapytań z reklamy",
+   "name": "Kalkulator zysku z reklamy",
    "url": "https://hivemarketing.pl/kalkulator.html",
    "applicationCategory": "BusinessApplication",
    "operatingSystem": "Dowolny (przeglądarka)",
@@ -42,7 +42,7 @@
    "provider": {
     "@id": "https://hivemarketing.pl/#firma"
    },
-   "description": "Szacuje liczbę zapytań i klientów z reklamy w Google lub na Facebooku dla wybranej branży i budżetu."
+   "description": "Liczy, ilu dodatkowych klientów pokryje miesięczny koszt reklamy w Google lub na Facebooku i Instagramie oraz jej obsługi."
   },
   {
    "@type": "BreadcrumbList",
@@ -56,7 +56,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Kalkulator zapytań",
+     "name": "Kalkulator zysku",
      "item": "https://hivemarketing.pl/kalkulator.html"
     }
    ]
@@ -248,39 +248,16 @@ footer{background:var(--night);color:#cfc4ab;font-size:14.5px;padding:34px max(5
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer .logo{color:#fff;margin:0}
 footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4ab}
-.hk h1{font-size:clamp(32px,4.2vw,52px);font-stretch:82%}
 </style>
+<link rel="preload" href="/hive/manrope-700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/hive/fonts.css">
+<script defer src="/hive/config.js"></script>
+<script defer src="/hive/zysk.js"></script>
+<script defer src="/hive/kalkulator.js"></script>
 <style>
-.hk{--err:#a3290a;color:var(--ink);max-width:860px;margin:0;padding:0;line-height:1.5;box-sizing:border-box}
-.hk *,.hk *::before,.hk *::after{box-sizing:border-box}
-.hk h3{font-size:1.15rem;margin:0 0 10px}
-.hk p{margin:0 0 10px}
-.hk .lead{color:var(--soft);margin-bottom:20px}
-.hk form{border:2px solid var(--ink);border-radius:20px;padding:22px;display:grid;gap:16px;background:var(--card);color:var(--ink);box-shadow:none;margin-top:8px}
-.hk label{font-weight:700;display:block;margin-bottom:6px}
-.hk .hint{font-size:.9rem;color:var(--soft);margin:4px 0 0}
-.hk select,.hk input[type=number]{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}
-.hk select:focus-visible,.hk input:focus-visible,.hk a:focus-visible,.hk button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.hk input[type=range]{width:100%;margin-top:10px;accent-color:var(--honeyd)}
-.hk .hk-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
-.hk .unit{font-weight:700}
-.hk .msg{background:#fdeae4;color:var(--err);border-left:4px solid var(--err);padding:10px 12px;border-radius:8px;margin-top:16px}
-.hk .res{margin-top:18px;border-radius:14px;background:var(--tint);padding:18px;border:1px solid var(--line)}
-.hk .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
-.hk .tile{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--line)}
-.hk .tile .k{font-size:.9rem;color:var(--soft)}
-.hk .tile .v{font-size:1.5rem;font-weight:800;line-height:1.2;margin-top:4px}
-.hk .tile.main{background:var(--night);color:#fff;border-color:var(--honey)}
-.hk .tile.main .k{color:#e8dcc0}
-.hk .tile.main .v{color:var(--honey)}
-.hk .note{font-size:.92rem;color:var(--soft)}
-.hk .disc{font-weight:700;margin-top:12px}
-.hk details{margin-top:18px}
-.hk ul.src{padding-left:18px;margin:10px 0 0}
-.hk ul.src li{margin-bottom:10px;font-size:.93rem}
-.hk details a{color:var(--ink)}
-.hk .hidden{display:none}
-@media (max-width:480px){.hk .tile .v{font-size:1.3rem}}
+/* KALKULATOR OPŁACALNOŚCI: komponent <hive-kalkulator> z /hive (style w Shadow DOM) */
+.calcband{padding-block:clamp(8px,2vw,24px) clamp(32px,5vw,64px);padding-inline:0;background:#f8f8f6;color:#191916}
+.calcband noscript p{max-width:none;padding:24px max(5vw,16px)}
 </style>
 </head>
 <body>
@@ -291,69 +268,15 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
     <a class="logo" href="index.html" aria-label="Hive Marketing, strona główna">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L26 8.5 V21.5 L15 28 L4 21.5 V8.5 Z" fill="#16130e"/><path d="M15 8 L20.5 11.2 V18.8 L15 22 L9.5 18.8 V11.2 Z" fill="#ffc629"/></svg>
       Hive Marketing</a>
-    <nav aria-label="Główna"><a href="index.html#efekty">Co zyskasz</a><a href="index.html#jak">Jak działamy</a><a href="kalkulator.html" aria-current="page">Ile zapytań</a><!-- link kalkulatora zapytań --><a href="index.html#cennik">Cennik</a><a href="index.html#pytania">Pytania</a></nav>
+    <nav aria-label="Główna"><a href="index.html#efekty">Co zyskasz</a><a href="index.html#jak">Jak działamy</a><a href="kalkulator.html" aria-current="page">Kalkulator zysku</a><!-- link kalkulatora zapytań --><a href="index.html#cennik">Cennik</a><a href="index.html#pytania">Pytania</a></nav>
     <a class="btn pri" href="index.html#kontakt">Darmowa rozmowa</a>
   </div>
 </header>
 
 <main>
-<section class="band" id="zapytania">
-<div class="wrap">
-<div class="hk" aria-labelledby="hk-title">
-  <h1 id="hk-title">Ile zapytań może dać Ci reklama?</h1>
-  <p class="lead">Wybierz branżę i wpisz miesięczny budżet. Pokażemy, ile zapytań (telefonów, formularzy, rezerwacji) uzyskały podobne firmy w Polsce przy takim wydatku.</p>
-
-  <form id="hk-form" novalidate onsubmit="return false">
-    <div>
-      <label for="hk-branza">Branża</label>
-      <select id="hk-branza"></select>
-    </div>
-    <div>
-      <label for="hk-platforma">Gdzie reklama</label>
-      <select id="hk-platforma"></select>
-      <p class="hint" id="hk-platforma-hint"></p>
-    </div>
-    <div>
-      <label for="hk-budzet">Miesięczny budżet reklamowy</label>
-      <div class="hk-row">
-        <input type="number" id="hk-budzet" inputmode="decimal" min="1" step="50" value="2000" aria-describedby="hk-budzet-hint">
-        <span class="unit">zł</span>
-      </div>
-      <input type="range" id="hk-suwak" min="100" max="20000" step="100" value="2000" aria-label="Miesięczny budżet reklamowy w złotych (suwak)">
-      <p class="hint" id="hk-budzet-hint">Kwota wydawana na reklamę, bez wynagrodzenia agencji.</p>
-    </div>
-    <div>
-      <label for="hk-sprzedaz">Ile z 10 zapytań kończy się u Ciebie sprzedażą?</label>
-      <input type="number" id="hk-sprzedaz" inputmode="decimal" min="0" max="10" step="0.1" placeholder="np. 3" aria-describedby="hk-sprzedaz-hint">
-      <p class="hint" id="hk-sprzedaz-hint">Wpisz liczbę od 0 do 10. Bez niej nie policzymy liczby nowych klientów.</p>
-    </div>
-  </form>
-
-  <div id="hk-blad" class="msg hidden" role="alert"></div>
-
-  <div id="hk-wynik" class="res" aria-live="polite">
-    <p id="hk-zdanie"></p>
-    <div class="tiles">
-      <div class="tile main"><div class="k">Zapytania miesięcznie</div><div class="v" id="hk-leady"></div></div>
-      <div class="tile"><div class="k">Zapytania na każde 1000 zł</div><div class="v" id="hk-na1000"></div></div>
-      <div class="tile"><div class="k">Nowi klienci miesięcznie</div><div class="v" id="hk-klienci"></div></div>
-      <div class="tile"><div class="k">Konwersja w opisanych kampaniach</div><div class="v" id="hk-cvr"></div></div>
-    </div>
-    <p class="note" id="hk-klienci-opis"></p>
-    <p class="note" id="hk-cvr-opis"></p>
-    <p class="note" id="hk-zakres-opis"></p>
-    <p class="disc">Szacunek na podstawie danych z polskiego rynku. Nie stanowi gwarancji wyników.</p>
-  </div>
-
-  <details id="hk-zrodla">
-    <summary>Skąd te liczby</summary>
-    <p class="note" style="margin-top:10px">To wyniki pojedynczych kampanii prowadzonych w Polsce, opisane przez agencje z podaniem liczb (tzw. case study). To przykłady, a nie średnia rynkowa. Dlatego pokazujemy zakres od najniższego do najwyższego wyniku.</p>
-    <ul class="src" id="hk-lista-zrodel"></ul>
-  </details>
-
-  <a class="btn pri" id="hk-cta" style="margin-top:22px" href="index.html#kontakt">Umów bezpłatną konsultację</a>
-</div>
-</div>
+<section class="calcband" id="kalkulator" aria-label="Kalkulator zysku z reklamy">
+<hive-kalkulator embedded></hive-kalkulator>
+<noscript><p>Włącz JavaScript, aby skorzystać z kalkulatora, albo <a href="/#kontakt">napisz do nas</a>: policzymy to razem.</p></noscript>
 </section>
 </main>
 
@@ -361,278 +284,9 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
   <div class="wrap">
     <a class="logo" href="index.html">Hive Marketing</a>
     <span>Agencja marketingowa dla małych firm · reklama na Facebooku, Instagramie i w Google · Wołomin, Marki, Ząbki, Kobyłka, Radzymin i cała Polska</span>
-    <nav aria-label="Stopka" class="fnav"><a href="/#cennik">Cennik</a><a href="/kalkulator.html">Kalkulator zapytań</a><a href="/#pytania">Pytania</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Polityka prywatności</a></nav>
+    <nav aria-label="Stopka" class="fnav"><a href="/#cennik">Cennik</a><a href="/kalkulator.html">Kalkulator zysku</a><a href="/#pytania">Pytania</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Polityka prywatności</a></nav>
     <span>© 2026 Hive Marketing · Wszelkie prawa zastrzeżone</span>
   </div>
 </footer>
-
-<script>
-/* =====================================================================
-   DANE — wszystkie liczby kalkulatora. Aktualizuj tylko ten obiekt.
-   Każdy punkt danych: cpl (koszt jednego zapytania w zł) oraz opcjonalnie
-   cpc (koszt kliknięcia, zł) i cvr (% kliknięć zakończonych zapytaniem),
-   a obok: źródło, URL, data publikacji, okres danych, zasięg, typ źródła.
-   leadKlient: wskaźnik zapytanie -> klient z polskiego źródła (0–1) albo null.
-   Gdy null, klient sam wpisuje "ile z 10 zapytań kończy się sprzedażą".
-   Dostęp do wszystkich źródeł: 2026-12-13.
-   ===================================================================== */
-var DANE = {
-  kontaktUrl: "index.html#kontakt",
-  maksBudzet: 1000000,
-  platformyNazwy: { google: "Google Ads (wyszukiwarka Google)", meta: "Meta Ads (Facebook i Instagram)" },
-  branze: [
-    {
-      id: "stomatologia",
-      nazwa: "Gabinet stomatologiczny",
-      platformy: {
-        google: {
-          punkty: [
-            { cpl: 28.04, cpc: 1.90, cvr: 6.79, wzor: "CPL podany w źródle; kontrola: 1,90 zł / 6,79% = 27,98 zł",
-              zrodlo: "Let Grow, „Case study: dr Gajda – Klinika Stomatologiczna”", url: "https://letgrow.pl/case-study-dr-gajda-klinika-stomatologiczna/",
-              dataPublikacji: "2026-08-06", okres: "lipiec 2026", zasieg: "lokalny (Szczecin)", typ: "case study", konwersja: "telefon lub formularz" },
-            { cpl: 35.60, cpc: 1.98, cvr: 5.57, wzor: "CVR wyliczony: 98 konwersji / 1758 kliknięć = 5,57%",
-              zrodlo: "Artyści Reklamy, „Jak obniżyliśmy koszt pozyskania pacjenta o 32%…”", url: "https://artyscireklamy.pl/blog/jak-obnizylismy-koszt-pozyskania-pacjenta-o-32-przy-mniejszym-budzecie-dla-gabinetu-stomatologicznego/",
-              dataPublikacji: "2025-08-16 (aktualizacja 2026-05-31)", okres: "16.05–30.07.2025", zasieg: "lokalny (Poznań)", typ: "case study", konwersja: "nie zdefiniowano w źródle" },
-            { cpl: 48, cpc: null, cvr: 8.1, wzor: "CPL „~48 PLN” (średnio 2026); CVR z lipca 2026",
-              zrodlo: "25wat, „Google Ads campaigns for Artodonto”", url: "https://25wat.com/en/case-study/artodonto",
-              dataPublikacji: "brak daty na stronie (dane do lipca 2026)", okres: "styczeń–lipiec 2026", zasieg: "lokalny (Warszawa, Śródmieście)", typ: "case study", konwersja: "połączenia > 20 s, kliknięcia w telefon, WhatsApp, e-mail" },
-            { cpl: 78, cpc: null, cvr: null, wzor: "średni koszt konwersji za cały okres",
-              zrodlo: "SEOSki, „Case Study Google Ads – klinika dentystyczna w Krakowie”", url: "https://seoski.pl/case-study-ads-klinika-stomatologiczna/",
-              dataPublikacji: "2026-05-12 (data raportu)", okres: "VI 2024 – V 2026", zasieg: "lokalny (Kraków)", typ: "case study", konwersja: "połączenia z reklamy" }
-          ],
-          leadKlient: null
-        }
-      }
-    },
-    {
-      id: "instalacje",
-      nazwa: "Klimatyzacja i pompy ciepła (montaż)",
-      platformy: {
-        google: {
-          punkty: [
-            { cpl: 63, cpc: 9, cvr: null, wzor: "koszt pozyskania kontaktu podany w źródle",
-              zrodlo: "PromoElite, „Branża OZE — skalowanie sprzedaży klimatyzacji”", url: "https://promoelite.pl/case-study/branza-oze/",
-              dataPublikacji: "brak daty (modyfikacja 2026-09-26)", okres: "4 miesiące, bez dat", zasieg: "regionalny (3 województwa; frazy m.in. Wrocław, Poznań, Zielona Góra)", typ: "case study", konwersja: "zapytanie kontaktowe" },
-            { cpl: 89, cpc: null, cvr: 4.8, wzor: "CPL podany w źródle; CVR = konwersja strony docelowej",
-              zrodlo: "Michał Wiercimok, „-68% kosztu leada i 3x więcej zapytań – firma instalacyjna Katowice”", url: "https://michal.wiercimok.pl/case-studies/google-ads-firma-instalacyjna/",
-              dataPublikacji: "brak daty na stronie", okres: "4 miesiące, bez dat", zasieg: "lokalny (Katowice i Śląsk)", typ: "case study", konwersja: "lead (zapytanie)" }
-          ],
-          leadKlient: { wartosc: 0.40, opis: "40% zapytań zakończyło się podpisaną umową w jednej opisanej firmie (PromoElite). To przykład jednej firmy, nie średnia.",
-            zrodlo: "PromoElite, „Branża OZE — skalowanie sprzedaży klimatyzacji”", url: "https://promoelite.pl/case-study/branza-oze/", dataPublikacji: "brak daty (modyfikacja 2026-09-26)", zasieg: "regionalny", typ: "case study" }
-        }
-      }
-    },
-    {
-      id: "salon",
-      nazwa: "Salon kosmetyczny",
-      platformy: {
-        meta: {
-          punkty: [
-            { cpl: 8.47, cpc: null, cvr: null, wzor: "13 772,77 zł / 1626 kontaktów = 8,47 zł",
-              zrodlo: "adsfox, „Kampania reklamowa Meta Ads dla salonu kosmetycznego” (I połowa 2025)", url: "https://adsfox.pl/case-studies/reklama-salonu-kosmetycznego-case-study/",
-              dataPublikacji: "aktualizacja 2026-07-30", okres: "I połowa 2025", zasieg: "lokalny (salon pod Warszawą)", typ: "case study", konwersja: "kontakt z formularza" },
-            { cpl: 13.90, cpc: null, cvr: null, wzor: "27 722,91 zł / 1995 kontaktów = 13,90 zł",
-              zrodlo: "adsfox, ten sam salon (I połowa 2026)", url: "https://adsfox.pl/case-studies/reklama-salonu-kosmetycznego-case-study/",
-              dataPublikacji: "aktualizacja 2026-07-30", okres: "I połowa 2026", zasieg: "lokalny (salon pod Warszawą)", typ: "case study", konwersja: "kontakt z formularza" },
-            { cpl: 35, cpc: null, cvr: null, wzor: "koszt rezerwacji podany w źródle",
-              zrodlo: "Wzrost Studio, „Skuteczne Kampanie Reklamowe Online, Case Study Szczecin”", url: "https://wzroststudio.pl/blog/skuteczne-kampanie-reklamowe-online-case-study-szczecin",
-              dataPublikacji: "2026-01-08", okres: "3 miesiące, bez dat", zasieg: "lokalny (Szczecin)", typ: "case study", konwersja: "rezerwacja zabiegu" }
-          ],
-          leadKlient: null
-        }
-      }
-    },
-    {
-      id: "estetyczna",
-      nazwa: "Medycyna estetyczna",
-      platformy: {
-        meta: {
-          punkty: [
-            { cpl: 28.32, cpc: null, cvr: null, wzor: "koszt leada po optymalizacji, podany w źródle",
-              zrodlo: "adsfox, „Ile kosztuje lead w medycynie estetycznej? 19 do 28 zł”", url: "https://adsfox.pl/porady-marketingowe/ile-kosztuje-lead-w-medycynie-estetycznej/",
-              dataPublikacji: "2026-08-17", okres: "brak w źródle", zasieg: "lokalny (Warszawa)", typ: "case study", konwersja: "formularz Meta Lead Ads" },
-            { cpl: 148.96, cpc: null, cvr: null, wzor: "koszt leada Meta podany w źródle",
-              zrodlo: "inmarketing, „Klinika SMP” (mikropigmentacja skóry głowy)", url: "https://inmarketing.pl/case-study/klinika-smp/",
-              dataPublikacji: "brak daty (modyfikacja 2026-08-04)", okres: "X 2024 – III 2025 (częściowo starsze niż 24 mies.)", zasieg: "ogólnopolski", typ: "case study", konwersja: "lead" }
-          ],
-          leadKlient: null
-        }
-      }
-    },
-    {
-      id: "biuro-nieruchomosci",
-      nazwa: "Biuro nieruchomości (pozyskanie sprzedających)",
-      platformy: {
-        meta: {
-          punkty: [
-            { cpl: 26.96, cpc: null, cvr: null, wzor: "4205,69 zł / 156 kontaktów = 26,96 zł",
-              zrodlo: "adsfox, „Lead Ads dla pośrednictwa nieruchomości”", url: "https://adsfox.pl/case-studies/lead-ads-posrednictwo-nieruchomosci/",
-              dataPublikacji: "2026-08-13", okres: "brak dat w źródle", zasieg: "wybrane duże miasta w Polsce", typ: "case study", konwersja: "kontakt z formularza" },
-            { cpl: 121, cpc: null, cvr: null, wzor: "CPL Meta, kampanie dojrzałe (648 leadów)",
-              zrodlo: "ImmoCRM, „Ile kosztuje lead w nieruchomościach? Dane 2026”", url: "https://immocrm.pl/blog/ile-kosztuje-lead-w-nieruchomosciach/",
-              dataPublikacji: "2026-10-10", okres: "kampanie dojrzałe, 2 biura", zasieg: "rynek wtórny w Polsce (2 biura)", typ: "case study (dane z CRM 2 biur)", konwersja: "lead Meta" },
-            { cpl: 171, cpc: null, cvr: null, wzor: "47 003 zł / 275 leadów = 171 zł",
-              zrodlo: "ImmoCRM, ten sam artykuł (kampanie do sprzedających, 12 miesięcy)", url: "https://immocrm.pl/blog/ile-kosztuje-lead-w-nieruchomosciach/",
-              dataPublikacji: "2026-10-10", okres: "12 miesięcy", zasieg: "rynek wtórny w Polsce (2 biura)", typ: "case study (dane z CRM 2 biur)", konwersja: "lead Meta" }
-          ],
-          leadKlient: { wartosc: 0.0556, opis: "36 podpisanych umów z 648 zapytań (5,6%, czyli ok. 0,6 z 10) w dojrzałych kampaniach dwóch biur. To dane dwóch biur, nie średnia rynkowa.",
-            zrodlo: "ImmoCRM, „Ile kosztuje lead w nieruchomościach? Dane 2026”", url: "https://immocrm.pl/blog/ile-kosztuje-lead-w-nieruchomosciach/", dataPublikacji: "2026-10-10", zasieg: "rynek wtórny w Polsce (2 biura)", typ: "case study (dane z CRM 2 biur)" }
-        }
-      }
-    },
-    {
-      id: "deweloper",
-      nazwa: "Deweloper / budowa domów",
-      platformy: {
-        meta: {
-          punkty: [
-            { cpl: 1.25, cpc: null, cvr: null, wzor: "średni koszt kontaktu z formularza podany w źródle",
-              zrodlo: "adsfox, „Kampania Lead Ads dla klienta z branży nieruchomości” (firma projektująca i budująca domy)", url: "https://adsfox.pl/case-studies/kampania-lead-ads-branza-nieruchomosci/",
-              dataPublikacji: "2026-08-12", okres: "12 miesięcy współpracy, bez dat", zasieg: "ogólnopolski", typ: "case study", konwersja: "kontakt z formularza" },
-            { cpl: 16, cpc: null, cvr: null, wzor: "CPL Meta podany w źródle (696 leadów, 12 miesięcy)",
-              zrodlo: "ImmoCRM, „Ile kosztuje lead w nieruchomościach? Dane 2026” (kampania rynku pierwotnego)", url: "https://immocrm.pl/blog/ile-kosztuje-lead-w-nieruchomosciach/",
-              dataPublikacji: "2026-10-10", okres: "12 miesięcy", zasieg: "Polska (1 biuro)", typ: "case study (dane z CRM)", konwersja: "lead Meta" }
-          ],
-          leadKlient: null
-        }
-      }
-    }
-  ]
-};
-
-/* ============================ LOGIKA ============================ */
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var nf1 = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 });
-  var nf0 = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 0 });
-  var nf2 = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-  function liczba(x) {
-    if (x < 1) return "mniej niż 1";
-    return x < 10 ? nf1.format(x) : nf0.format(x);
-  }
-  function zakres(a, b) {
-    var s1 = liczba(a), s2 = liczba(b);
-    return s1 === s2 ? s1 : s1 + "–" + s2;
-  }
-  function procent(a, b) {
-    var f = function (v) { return nf1.format(v) + "%"; };
-    return a === b ? f(a) : nf1.format(a) + "–" + f(b);
-  }
-  function parsuj(v) {
-    if (typeof v !== "string") return NaN;
-    v = v.trim().replace(/\s/g, "").replace(",", ".");
-    if (v === "" || !/^-?\d+(\.\d+)?$/.test(v)) return NaN;
-    return parseFloat(v);
-  }
-  function branza() { return DANE.branze.filter(function (b) { return b.id === $("hk-branza").value; })[0]; }
-  function platforma() { return branza().platformy[$("hk-platforma").value]; }
-
-  DANE.branze.forEach(function (b) {
-    var o = document.createElement("option"); o.value = b.id; o.textContent = b.nazwa; $("hk-branza").appendChild(o);
-  });
-  $("hk-cta").setAttribute("href", DANE.kontaktUrl || "#kontakt");
-
-  function ustawPlatformy() {
-    var sel = $("hk-platforma"); sel.innerHTML = "";
-    var klucze = Object.keys(branza().platformy);
-    klucze.forEach(function (k) {
-      var o = document.createElement("option"); o.value = k; o.textContent = DANE.platformyNazwy[k]; sel.appendChild(o);
-    });
-    $("hk-platforma-hint").textContent = klucze.length === 1 ? "Dla tej branży mamy polskie dane tylko z tej platformy." : "";
-    ustawSprzedaz();
-  }
-  function ustawSprzedaz() {
-    var lk = platforma().leadKlient;
-    if (lk) {
-      $("hk-sprzedaz").value = (Math.round(lk.wartosc * 100) / 10).toString();
-      $("hk-sprzedaz-hint").textContent = "Wartość startowa z polskiego źródła: " + lk.opis + " Możesz ją zmienić na swoją.";
-    } else {
-      $("hk-sprzedaz").value = "";
-      $("hk-sprzedaz-hint").textContent = "Wpisz liczbę od 0 do 10. Bez niej nie policzymy liczby nowych klientów.";
-    }
-  }
-
-  function blad(t) { $("hk-blad").textContent = t; $("hk-blad").classList.remove("hidden"); $("hk-wynik").classList.add("hidden"); }
-
-  function licz() {
-    var p = platforma();
-    var budzet = parsuj($("hk-budzet").value);
-    if (isNaN(budzet)) return blad("Wpisz kwotę budżetu jako liczbę, np. 2000.");
-    if (budzet <= 0) return blad("Budżet musi być większy od zera.");
-    if (budzet > DANE.maksBudzet) return blad("Kalkulator liczy budżety do " + nf0.format(DANE.maksBudzet) + " zł miesięcznie. Przy większych kwotach dane z małych, lokalnych kampanii nie mają zastosowania. Porozmawiajmy o tym na konsultacji.");
-    $("hk-blad").classList.add("hidden"); $("hk-wynik").classList.remove("hidden");
-
-    var cpl = p.punkty.map(function (x) { return x.cpl; });
-    var cplMin = Math.min.apply(null, cpl), cplMax = Math.max.apply(null, cpl);
-    // leady = budżet / CPL; dolna granica liczona z najwyższego CPL, górna z najniższego
-    var na1000Lo = 1000 / cplMax, na1000Hi = 1000 / cplMin;
-    var leadyLo = budzet / cplMax, leadyHi = budzet / cplMin;
-
-    var nazwaBr = branza().nazwa.toLowerCase();
-    $("hk-zdanie").textContent = "Przy budżecie " + nf0.format(budzet) + " zł miesięcznie w branży „" + nazwaBr + "” możesz spodziewać się " + (leadyLo < 1 ? "od mniej niż 1 do " + liczba(leadyHi) : "około " + zakres(leadyLo, leadyHi)) + " zapytań miesięcznie.";
-    $("hk-leady").textContent = zakres(leadyLo, leadyHi);
-    $("hk-na1000").textContent = zakres(na1000Lo, na1000Hi);
-    $("hk-zakres-opis").textContent = "Zakres wynika z różnych wyników firm: jedno zapytanie kosztowało je od " + nf2.format(cplMin) + " zł do " + nf2.format(cplMax) + " zł.";
-
-    var cvr = p.punkty.filter(function (x) { return x.cvr != null; }).map(function (x) { return x.cvr; });
-    if (cvr.length) {
-      $("hk-cvr").textContent = procent(Math.min.apply(null, cvr), Math.max.apply(null, cvr));
-      $("hk-cvr-opis").textContent = "Konwersja to odsetek osób, które kliknęły reklamę i potem zadzwoniły, wysłały formularz lub zarezerwowały wizytę. Przy " + procent(Math.min.apply(null, cvr), Math.max.apply(null, cvr)) + " to mniej więcej " + (function (a, b) { return a === b ? nf0.format(a) : a + "–" + b; })(Math.round(Math.min.apply(null, cvr)), Math.round(Math.max.apply(null, cvr))) + " osób na każde 100 kliknięć.";
-    } else {
-      $("hk-cvr").textContent = "brak danych";
-      $("hk-cvr-opis").textContent = "Konwersja to odsetek osób, które kliknęły reklamę i wysłały zapytanie. Dla tej branży polskie źródła nie podają tej liczby, więc jej nie pokazujemy.";
-    }
-
-    var sRaw = $("hk-sprzedaz").value;
-    var s = parsuj(sRaw);
-    if (sRaw.trim() === "") {
-      $("hk-klienci").textContent = "—";
-      $("hk-klienci-opis").textContent = "Uzupełnij pole „Ile z 10 zapytań kończy się u Ciebie sprzedażą?”, żeby zobaczyć liczbę nowych klientów.";
-    } else if (isNaN(s) || s < 0 || s > 10) {
-      $("hk-klienci").textContent = "—";
-      $("hk-klienci-opis").textContent = "W polu „Ile z 10 zapytań…” wpisz liczbę od 0 do 10.";
-    } else {
-      var r = s / 10;
-      // klienci = leady × wskaźnik zapytanie -> klient
-      var kLo = leadyLo * r, kHi = leadyHi * r;
-      $("hk-klienci").textContent = s === 0 ? "0" : zakres(kLo, kHi);
-      $("hk-klienci-opis").textContent = "Liczba klientów = zapytania × " + nf1.format(s) + " z 10.";
-    }
-
-    var ul = $("hk-lista-zrodel"); ul.innerHTML = "";
-    p.punkty.forEach(function (x) {
-      var li = document.createElement("li");
-      var a = document.createElement("a"); a.href = x.url; a.textContent = x.zrodlo; a.target = "_blank"; a.rel = "noopener";
-      li.appendChild(a);
-      li.appendChild(document.createTextNode(" Koszt jednego zapytania: " + nf2.format(x.cpl) + " zł" +
-        (x.cpc != null ? ", koszt kliknięcia: " + nf2.format(x.cpc) + " zł" : "") +
-        (x.cvr != null ? ", konwersja: " + nf1.format(x.cvr) + "%" : "") +
-        ". Co liczono jako zapytanie: " + x.konwersja + ". Okres: " + x.okres + ". Zasięg: " + x.zasieg +
-        ". Typ źródła: " + x.typ + ". Opublikowano: " + x.dataPublikacji + ". Dane z kampanii w Polsce."));
-      ul.appendChild(li);
-    });
-    if (p.leadKlient) {
-      var li2 = document.createElement("li"); var a2 = document.createElement("a");
-      a2.href = p.leadKlient.url; a2.textContent = p.leadKlient.zrodlo; a2.target = "_blank"; a2.rel = "noopener";
-      li2.appendChild(document.createTextNode("Zapytanie → klient: ")); li2.appendChild(a2);
-      li2.appendChild(document.createTextNode(" " + p.leadKlient.opis + " Opublikowano: " + p.leadKlient.dataPublikacji + "."));
-      ul.appendChild(li2);
-    }
-  }
-
-  $("hk-branza").addEventListener("change", function () { ustawPlatformy(); licz(); });
-  $("hk-platforma").addEventListener("change", function () { ustawSprzedaz(); licz(); });
-  $("hk-budzet").addEventListener("input", function () {
-    var v = parsuj(this.value);
-    if (!isNaN(v)) $("hk-suwak").value = Math.min(Math.max(v, 100), 20000);
-    licz();
-  });
-  $("hk-suwak").addEventListener("input", function () { $("hk-budzet").value = this.value; licz(); });
-  $("hk-sprzedaz").addEventListener("input", licz);
-
-  ustawPlatformy(); licz();
-})();
-</script>
 </body>
 </html>
