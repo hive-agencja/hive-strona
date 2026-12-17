@@ -758,5 +758,10 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px}footer .fnav a{color:#cfc4
   });
 }
 </script>
+<script>
+/* KALKULATOR: wynik z kalkulator.html trafia do pola wiadomości (tylko w tej karcie, bez wysyłki). */
+(function(){try{var t=sessionStorage.getItem("hive-kalkulator"),m=document.getElementById("msg");
+if(t&&m&&!m.value.trim()){m.value="Wynik z kalkulatora: "+t;}sessionStorage.removeItem("hive-kalkulator");}catch(e){}})();
+</script>
 </body>
 </html>

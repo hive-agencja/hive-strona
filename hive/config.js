@@ -1,11 +1,11 @@
 /* Ceny w groszach. Branża = [nazwa, pakiet, rodzaj sprzedaży, kwota demonstracyjna, przykłady].
-   Kwoty demonstracyjne służą wyłącznie do nauki obsługi i nie pochodzą ze statystyk.
+   Kwoty demonstracyjne (zarobek na jednym nowym kliencie, z jego powrotami) służą wyłącznie do nauki obsługi i nie pochodzą ze statystyk.
    Dane z publikacji służą tylko do porównania na wyraźne żądanie użytkownika. */
 globalThis.HiveConfig = {
   "date": "16.12.2026",
   "email": "hive.agencja@gmail.com",
-  "contact": "https://hivemarketing.pl/#kontakt",
-  "pricing": "https://hivemarketing.pl/#cennik",
+  "contact": "/#kontakt",
+  "pricing": "/#cennik",
   "initialBudget": 200000,
   "initialTarget": 10,
   "promo": {
@@ -14,6 +14,11 @@ globalThis.HiveConfig = {
     "period": "3 miesiące",
     "terms": "Promocja na 3 miesiące dla pierwszych 5 firm w zamian za zgodę na opis efektów i krótką opinię."
   },
+  /* Ilu pytających (średnio) potrzeba na jednego klienta: tylko PRZYKŁAD startowy,
+     klient ustawia własną wartość. Nie pochodzi ze statystyk. */
+  "closeEvery": {"visit": 2, "fix": 3, "job": 5, "sale": 20, "client": 5},
+  /* Wyjątki dla branż (też tylko przykład): telefon do dentysty czy warsztatu to jeszcze nie wizyta. */
+  "closeEverySector": {"dent": 4, "car": 4, "broker": 10, "developer": 30},
   "packages": {
     "meta": {
       "name": "Facebook i Instagram",
@@ -36,7 +41,7 @@ globalThis.HiveConfig = {
       "Salon kosmetyczny",
       "meta",
       "visit",
-      15000,
+      45000,
       {
         "meta": [
           "R01",
@@ -49,7 +54,7 @@ globalThis.HiveConfig = {
       "Gabinet stomatologiczny",
       "google",
       "visit",
-      20000,
+      40000,
       {
         "google": [
           "R19",
@@ -61,7 +66,7 @@ globalThis.HiveConfig = {
       "Medycyna estetyczna",
       "meta",
       "visit",
-      30000,
+      60000,
       {
         "meta": [
           "R03"
@@ -93,7 +98,7 @@ globalThis.HiveConfig = {
       "Biuro nieruchomości",
       "meta",
       "sale",
-      400000,
+      1000000,
       {
         "meta": [
           "R35",
