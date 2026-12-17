@@ -6,7 +6,7 @@ html{-webkit-text-size-adjust:100%}
 a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* Elementy dodawane przez mobile.js są domyślnie ukryte (desktop) */
-.burger,.menu-cta,.menu-note,.mbar,.dots{display:none}
+.burger,.menu-cta,.menu-note,.mbar,.dots,.swipe{display:none}
 .cinfo a{display:block;color:inherit}
 
 /* ===== Tablet i telefon: menu-hamburger ===== */
@@ -129,7 +129,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   .dots button[aria-current=true]{width:26px;opacity:1}
   .strip .dots{color:var(--honey)}
   .price .dots{color:var(--ink)}
-  .swipe{font-size:13.5px;color:var(--soft);text-align:center;margin:6px 0 0}
+  .swipe{display:block;font-size:13.5px;color:var(--soft);text-align:center;margin:6px 0 0}
   .strip .swipe{color:#9c917a}
 
   /* Pytania */
