@@ -99,10 +99,6 @@ class HiveKalkulator extends HTMLElement{
     </section>
    </div>
    <div class="under"><span>${ico("info",17)}<span id="note"></span></span><a href="${esc(cfg.pricing)}">Cennik</a></div>
-   <details class="own panel" id="own">
-    <summary><span class="ticon">${ico("book",22)}</span><span>Skąd te liczby?</span>${ico("down",22)}</summary>
-    <div class="ownBody" id="sources"></div>
-   </details>
   </div></div>`;
 
   let sector, channel, promo=false;
@@ -185,6 +181,7 @@ class HiveKalkulator extends HTMLElement{
   }
   function renderSources(list){
    const box=$("sources");
+   if(!box)return;
    const intro=`<p class="lead">Liczymy tak: budżet na reklamę ÷ koszt jednego zapytania = liczba zapytań. Zapytania ÷ „1 na ile pytających kupuje” = nowi klienci. Klienci × Twój zarobek − cały budżet = zysk.</p>`;
    if(!list.length){box.innerHTML=intro+`<p class="lead">Dla tej branży i kanału nie mamy jeszcze co najmniej jednego porównywalnego wyniku z polskiej kampanii.</p>`;return;}
    box.innerHTML=intro+`<ul class="srcs">${list.map(c=>`<li><b>${esc(c.title)}: ${esc(zl(c.price).replace(" zł",""))} zł za ${esc(c.unit)}</b>${esc(c.desc)}<small>${esc(c.caveat)} Źródło: ${esc(c.publisher)}, ${esc(c.period)}.</small></li>`).join("")}</ul>`;
