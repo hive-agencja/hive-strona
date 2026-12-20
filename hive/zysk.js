@@ -33,6 +33,28 @@
     const profit={low:clients.low*margin-budget,high:clients.high*margin-budget};
     return {ads,fee,budget,breakEven,data:true,leads,clients,profit,cheap,dear};
   }
-  const api={parse,serviceFee,estimate};
+  /* Skąd wziąć koszt zapytania, od najpewniejszego:
+     1 "branza": wyniki tej branży i kanału z polskich kampanii,
+     2 "przyblizone": ta branża i kanał, ale opis kampanii jest niepełny (kind: null),
+     3 "inny-kanal": ta branża, drugi kanał,
+     4 "podobna": podobna branża (cfg.similar),
+     5 "ogolne": środkowa połowa wszystkich wyników z danego kanału. */
+  function pickPrices(cfg, sector, channel){
+    const keys=channel==="both"?["meta","google"]:[channel];
+    const other=channel==="meta"?["google"]:channel==="google"?["meta"]:[];
+    const of=(sec,ks)=>{const refs=(cfg.sectors[sec]||[])[4]||{};return ks.flatMap(k=>(refs[k]||[]).map(id=>cfg.cases[id])).filter(Boolean);};
+    const out=(level,list,prices)=>({level,list,prices:prices||list.map(c=>c.price)});
+    let l=of(sector,keys).filter(c=>c.kind); if(l.length)return out("branza",l);
+    l=of(sector,keys); if(l.length)return out("przyblizone",l);
+    l=of(sector,other); if(l.length)return out("inny-kanal",l);
+    const sim=(cfg.similar||{})[sector];
+    if(sim){l=of(sim,keys);if(!l.length)l=of(sim,[...keys,...other]);if(l.length)return out("podobna",l);}
+    const all=Object.keys(cfg.sectors).flatMap(sec=>of(sec,keys));
+    const sorted=all.map(c=>c.price).sort((a,b)=>a-b);
+    if(!sorted.length)return out("ogolne",[],[]);
+    const q1=sorted[Math.floor((sorted.length-1)/4)], q3=sorted[Math.ceil(3*(sorted.length-1)/4)];
+    return out("ogolne",all,[q1,q3]);
+  }
+  const api={parse,serviceFee,estimate,pickPrices};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.HiveZysk=api;
 })(globalThis);

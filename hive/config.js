@@ -18,7 +18,9 @@ globalThis.HiveConfig = {
      klient ustawia własną wartość. Nie pochodzi ze statystyk. */
   "closeEvery": {"visit": 2, "fix": 3, "job": 5, "sale": 20, "client": 5},
   /* Wyjątki dla branż (też tylko przykład): telefon do dentysty czy warsztatu to jeszcze nie wizyta. */
-  "closeEverySector": {"dent": 4, "car": 4, "broker": 10, "developer": 30},
+  "closeEverySector": {"dent": 4, "car": 4, "broker": 10, "developer": 30, "homes": 30},
+  /* Podobna branża, gdy dla danej brak wyników (szacunek orientacyjny). */
+  "similar": {"pump": "air", "homes": "developer"},
   "packages": {
     "meta": {
       "name": "Facebook i Instagram",
