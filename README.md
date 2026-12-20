@@ -20,6 +20,10 @@ Główny adres to https://hivemarketing.pl (bez www). Jest wpisany w canonical, 
 grep -rl 'https://hivemarketing.pl' --include='*.html' --include='*.xml' --include='*.txt' . | xargs sed -i 's#https://hivemarketing.pl#https://NOWY-ADRES#g'
 ```
 
+## Telefony i tablety
+
+Wygląd mobilny jest w `mobile.css`, a zachowanie (menu-hamburger, pasek „Cennik / Darmowa rozmowa” na dole ekranu, kropki pod przesuwanymi kartami) w `mobile.js`. Oba pliki są podpięte na każdej podstronie, po stylach głównych. Na komputerze nic się nie zmienia.
+
 ## Kalkulator opłacalności
 
 `kalkulator.html` osadza komponent `<hive-kalkulator>` z folderu `hive/`: obliczenia w `hive/zysk.js`, widok w `hive/kalkulator.js`, ceny i dane branżowe w `hive/config.js` (kwoty w groszach). Testy: `node --test tests/kalkulator.test.cjs`.
